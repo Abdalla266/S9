@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر الرشيدي | شحن شدات الألعاب واشتراكات ستارلينك</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary:#1a365d; --primary-dark:#153060;
+    --accent:#ff6b35; --accent-dark:#e55625; --accent-light:#ff9e6d;
+    --text:#2d3748; --text-light:#718096;
+    --light-bg:#f8fafc; --card-bg:#ffffff;
+    --border:#e2e8f0; --radius:16px; --shadow:0 10px 25px -5px rgba(0,0,0,0.1);
+    --transition:all 0.3s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial, sans-serif;background:linear-gradient(135deg,#f5f7fa,#e4e9f2);color:var(--text);}
+.container{max-width:1200px;margin:0 auto;padding:20px;}
+header{display:flex;align-items:center;gap:16px;padding:20px;background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);}
+.logo{width:70px;height:70px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:white;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;}
+h1{font-size:22px;color:var(--primary);}
+p.lead{font-size:14px;color:var(--text-light);}
+section{margin-bottom:30px;}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;border-bottom:1px solid var(--border);}
+.section-title h2{font-size:18px;color:var(--primary);}
+.cards{display:flex;gap:16px;flex-wrap:wrap;}
+.card{flex:1 1 calc(50% - 16px);background:var(--card-bg);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow);border:1px solid var(--border);text-align:center;position:relative;}
+.card h3{font-size:16px;margin-bottom:8px;}
+.price{font-weight:700;color:var(--accent-dark);margin:8px 0;}
+.product-tags{display:flex;justify-content:center;gap:6px;margin-top:10px;}
+.tag{font-size:11px;padding:3px 8px;border-radius:12px;background:var(--light-bg);color:var(--text-light);}
+.btn{padding:10px 15px;background:var(--accent);color:white;border:none;border-radius:10px;cursor:pointer;margin-top:10px;width:100%;transition:var(--transition);}
+.btn:hover{background:var(--accent-dark);}
+.btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--border);}
+.btn.ghost:hover{background:var(--light-bg);}
+.nav-btns{display:flex;justify-content:center;gap:10px;margin-top:10px;}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;padding:15px;z-index:1000;}
+.modal{width:100%;max-width:500px;background:var(--card-bg);border-radius:var(--radius);padding:20px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:15px;}
+input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);margin-bottom:10px;}
+.floating-whatsapp{position:fixed;bottom:20px;left:20px;width:60px;height:60px;background:#25D366;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 20px rgba(37,211,102,0.5);}
+.floating-whatsapp:hover{transform:scale(1.1);box-shadow:0 6px 25px rgba(37,211,102,0.7);}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo"><i class="fas fa-gamepad"></i></div>
+<div>
+<h1>متجر الرشيدي | شحن شدات واشتراكات</h1>
+<p class="lead">شحن شدات PUBG، مجوهرات Free Fire، اشتراكات ستارلينك، وUSDT بأفضل الأسعار</p>
+</div>
+</header>
+
+<!-- قسم الباقات -->
+<section id="pubg-section">
+<div class="section-title"><h2><i class="fas fa-cube"></i> شدات PUBG Mobile</h2></div>
+<div class="cards" id="pubg-cards"></div>
+<div class="nav-btns"><button class="btn ghost" onclick="prevPage('pubg')">السابق</button><button class="btn ghost" onclick="nextPage('pubg')">التالي</button></div>
+</section>
+
+<section id="ff-section">
+<div class="section-title"><h2><i class="fas fa-gem"></i> مجوهرات Free Fire</h2></div>
+<div class="cards" id="ff-cards"></div>
+<div class="nav-btns"><button class="btn ghost" onclick="prevPage('ff')">السابق</button><button class="btn ghost" onclick="nextPage('ff')">التالي</button></div>
+</section>
+
+<section id="st-section">
+<div class="section-title"><h2><i class="fas fa-satellite"></i> اشتراكات ستارلينك</h2></div>
+<div class="cards" id="st-cards"></div>
+<div class="nav-btns"><button class="btn ghost" onclick="prevPage('st')">السابق</button><button class="btn ghost" onclick="nextPage('st')">التالي</button></div>
+</section>
+
+<section id="usdt-section">
+<div class="section-title"><h2><i class="fas fa-coins"></i> USDT P2P</h2></div>
+<div class="cards" id="usdt-cards"></div>
+</section>
+</div>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/249114842129" class="floating-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Modal -->
+<div class="modal-back" id="modalBack">
+<div class="modal">
+<h3 id="modalTitle">تفاصيل الطلب</h3>
+<div id="modalBody"></div>
+<div class="modal-actions">
+<button class="btn ghost" onclick="closeModal()">إلغاء</button>
+<button class="btn" id="sendBtn">فتح واتساب</button>
+</div>
+</div>
+</div>
+
+<script>
+// ===== البيانات =====
+const PHONE = '+249114842129';
+const ITEMS = {
+    pubg:[
+        {id:'pubg1',title:'325 شدة',price:'20,000 بنكك'},
+        {id:'pubg2',title:'660 شدة',price:'40,000 بنكك'},
+        {id:'pubg3',title:'1800 شدة',price:'100,000 بنكك'},
+        {id:'pubg4',title:'3850 شدة',price:'200,000 بنكك'}
+    ],
+    ff:[
+        {id:'ff1',title:'110 مجوهرة',price:'5,500 بنكك'},
+        {id:'ff2',title:'231 مجوهرة',price:'11,000 بنكك'},
+        {id:'ff3',title:'583 مجوهرة',price:'22,000 بنكك'},
+        {id:'ff4',title:'1180 مجوهرة',price:'42,000 بنكك'},
+        {id:'ff5',title:'2420 مجوهرة',price:'85,000 بنكك'}
+    ],
+    st:[
+        {id:'st1',title:'النيجيري',price:'49,000 NGN'},
+        {id:'st2',title:'الكيني',price:'14,000 KES'},
+        {id:'st3',title:'الأوروبي',price:'€89'},
+        {id:'st4',title:'الفرنسي',price:'€72'}
+    ],
+    usdt:[
+        {id:'usdt1',title:'شراء USDT',price:'$100'},
+        {id:'usdt2',title:'بيع USDT',price:'$100'}
+    ]
+};
+const ITEMS_PER_PAGE = 2;
+const currentPage = {pubg:0, ff:0, st:0};
+
+// ===== عرض البطاقات =====
+function renderCards(type){
+    const start = currentPage[type]*ITEMS_PER_PAGE;
+    const end = start + ITEMS_PER_PAGE;
+    const cardsContainer = document.getElementById(type+'-cards');
+    cardsContainer.innerHTML = ITEMS[type].slice(start,end).map(item=>`
+        <div class="card">
+            <h3>${item.title}</h3>
+            <div class="price">${item.price}</div>
+            <button class="btn" onclick="openModal('${type}','${item.title}','${item.price}')"><i class="fas fa-shopping-cart"></i> شراء</button>
+        </div>
+    `).join('');
+}
+
+// ===== تنقل الصفحات =====
+function prevPage(type){
+    if(currentPage[type]>0){currentPage[type]--; renderCards(type);}
+}
+function nextPage(type){
+    if((currentPage[type]+1)*ITEMS_PER_PAGE<ITEMS[type].length){currentPage[type]++; renderCards(type);}
+}
+
+// ===== مودال =====
+function openModal(type,title,price){
+    document.getElementById('modalBack').style.display='flex';
+    document.getElementById('modalTitle').textContent=`${title} — ${price}`;
+    document.getElementById('modalBody').innerHTML=`
+        <label>معرف/بيانات</label>
+        <input id="userId" placeholder="مثال: 123456">
+        <label>رقم العملية / التحويل</label>
+        <input id="txId" placeholder="مثال: 987654">
+    `;
+    document.getElementById('sendBtn').onclick=function(){
+        const uid=document.getElementById('userId').value;
+        const tx=document.getElementById('txId').value;
+        const msg=`أهلاً، أرغب بشراء ${title} بسعر ${price}.\nمعرف/بيانات: ${uid}\nرقم العملية: ${tx}`;
+        window.open(`https://wa.me/${PHONE.replace('+','')}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+}
+function closeModal(){document.getElementById('modalBack').style.display='none';}
+
+// ===== تهيئة الصفحة =====
+['pubg','ff','st','usdt'].forEach(type=>renderCards(type));
+</script>
+</body>
+</html>
